@@ -1,57 +1,39 @@
-
-from Student.grades import avg, max_grade, min_grade
-from Student.status import check_status
-
-
-student_name = input("Enter student name: ").strip()
-
-while not student_name:
-    print("Name cannot be empty!")
-    student_name = input("Enter student name: ").strip()
-
-
-while True:
-    try:
-        number_of_grades = int(input("Enter number of grades: "))
-
-        if number_of_grades > 0:
-            break
-
-        print("Number of grades must be positive.")
-
-    except ValueError:
-        print("Invalid input! Enter an integer.")
-
-
-grades = []
-
-for number in range(1, number_of_grades + 1):
-
+from Student import avg, max_grade, status, min_grade
+def read_grades():
     while True:
+        raw_grades = input("Enter grades: ").replace(",", " ")
         try:
-            score = float(input(f"Enter grade {number}: "))
+            grades = [float(item) for item in raw_grades.split()]
+            if not grades:
 
-            if 0 <= score <= 20:
-                grades.append(score)
-                break
+                raise ValueError
 
-            print("Grade must be between 0 and 20.")
+            if any(grade < 0 or grade > 20 for grade in grades):
 
+
+
+
+                print("Grades must be between 0 and 20.")
+                continue
+
+
+            return grades
         except ValueError:
-            print("Invalid grade! Try again.")
+            print("Invalid input. Enter one or more numbers.")
+def main():
+    student_name = input("Enter student name: ").strip()
+    while not student_name:
+        
+        student_name = input("Student name cannot be empty. Enter student name: ").strip()
+    grades = read_grades()
 
 
-student_average = avg(grades)
-maximum = max_grade(grades)
-minimum = min_grade(grades)
+    average = avg(grades)
 
-student_status = check_status(student_average)
-
-
-print("\n========== Student Report ==========")
-print("Name:", student_name)
-print("Average:", round(student_average, 2))
-print("Highest Grade:", maximum)
-print("Lowest Grade:", minimum)
-print("Status:", student_status)
-print("====================================")
+    print(f"Student: {student_name}")
+    print(f"Avg = {average:g}")
+    print(f"Max = {max_grade(grades):g}")
+    print(f"Min = {min_grade(grades):g}")
+    print(f"Status = {status(average)}")
+if __name__ == "__main__":
+    main()
